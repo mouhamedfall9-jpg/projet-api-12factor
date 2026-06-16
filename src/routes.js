@@ -6,7 +6,13 @@ router.get('/', (req, res) => {
 });
 
 router.get('/health', (req, res) => {
-  res.json({ status: 'ok', uptime: process.uptime() });
+  res.json({
+    status: 'ok',
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+    memory: process.memoryUsage(),
+    environment: process.env.NODE_ENV
+  });
 });
 
 router.get('/config', (req, res) => {
